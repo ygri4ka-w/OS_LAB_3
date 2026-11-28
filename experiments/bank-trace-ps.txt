@@ -1,0 +1,4 @@
+    TID STAT %CPU WCHAN
+     31 Sl    0.0 futex_wait
+     33 Sl    0.0 futex_wait
+     34 Sl    0.0 futex_wait

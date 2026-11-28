@@ -1,0 +1,12 @@
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part1-race/counter.c -o part1-race/counter
+part1-race/counter.c:12:24: warning: ‘counter_lock’ defined but not used [-Wunused-variable]
+   12 | static pthread_mutex_t counter_lock = PTHREAD_MUTEX_INITIALIZER;
+      |                        ^~~~~~~~~~~~
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part2-buffer/bbuf.c -o part2-buffer/bbuf
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part3-deadlock/bank.c -o part3-deadlock/bank
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part1-race/counter.c -o part1-race/counter-tsan
+part1-race/counter.c:12:24: warning: ‘counter_lock’ defined but not used [-Wunused-variable]
+   12 | static pthread_mutex_t counter_lock = PTHREAD_MUTEX_INITIALIZER;
+      |                        ^~~~~~~~~~~~
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part2-buffer/bbuf.c -o part2-buffer/bbuf-tsan
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part3-deadlock/bank.c -o part3-deadlock/bank-tsan

@@ -1,0 +1,85 @@
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 34 requests account 1
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 0
+TID 33 holds account 0, requests account 1
+TID 33 holds both 0 and 1
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 33 holds account 1, requests account 0
+TID 33 holds both 1 and 0
+TID 33 requests account 1
+TID 34 holds account 1, requests account 0
+TID 34 holds both 1 and 0
+TID 34 requests account 1
+TID 34 holds account 1, requests account 0
+TID 34 holds both 1 and 0
+TID 34 requests account 0
+TID 34 holds account 0, requests account 1
+TID 33 holds account 1, requests account 0

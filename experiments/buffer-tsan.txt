@@ -1,0 +1,6 @@
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 647.2 ms
+  consumer 0 took 38325
+  consumer 1 took 24050
+  consumer 2 took 37625
+waits: full 38031, empty 42588
+check: ok

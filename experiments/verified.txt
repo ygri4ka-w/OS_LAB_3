@@ -1,0 +1,312 @@
++ make -B
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part1-race/counter.c -o part1-race/counter
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part2-buffer/bbuf.c -o part2-buffer/bbuf
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread part3-deadlock/bank.c -o part3-deadlock/bank
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part1-race/counter.c -o part1-race/counter-tsan
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part2-buffer/bbuf.c -o part2-buffer/bbuf-tsan
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread part3-deadlock/bank.c -o part3-deadlock/bank-tsan
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread bonus-semaphore/bbuf_sem.c -o bonus-semaphore/bbuf_sem
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread bonus-semaphore/bbuf_sem_swap.c -o bonus-semaphore/bbuf_sem_swap
+gcc -std=c11 -Wall -Wextra -g -O0 -pthread -fsanitize=thread bonus-semaphore/bbuf_sem.c -o bonus-semaphore/bbuf_sem-tsan
+exit=0
++ ./part1-race/counter-tsan locked 4 100000 (TSan attempt 1)
+locked threads:  4  counter:      400000  expected:      400000  lost:           0  time:    150.3 ms
+exit=0
++ ./part1-race/counter-tsan locked 4 100000 (TSan attempt 2)
+locked threads:  4  counter:      400000  expected:      400000  lost:           0  time:    126.7 ms
+exit=0
++ ./part1-race/counter-tsan locked 4 100000 (TSan attempt 3)
+locked threads:  4  counter:      400000  expected:      400000  lost:           0  time:    151.9 ms
+exit=0
++ ./part1-race/counter-tsan locked 4 100000 (TSan attempt 4)
+locked threads:  4  counter:      400000  expected:      400000  lost:           0  time:    124.5 ms
+exit=0
++ ./part1-race/counter-tsan locked 4 100000 (TSan attempt 5)
+locked threads:  4  counter:      400000  expected:      400000  lost:           0  time:    142.8 ms
+exit=0
++ ./part1-race/counter-tsan local 4 100000 (TSan attempt 1)
+local  threads:  4  counter:      400000  expected:      400000  lost:           0  time:      0.9 ms
+exit=0
++ ./part1-race/counter-tsan local 4 100000 (TSan attempt 2)
+local  threads:  4  counter:      400000  expected:      400000  lost:           0  time:      1.6 ms
+exit=0
++ ./part1-race/counter-tsan local 4 100000 (TSan attempt 3)
+local  threads:  4  counter:      400000  expected:      400000  lost:           0  time:      1.1 ms
+exit=0
++ ./part1-race/counter-tsan local 4 100000 (TSan attempt 4)
+local  threads:  4  counter:      400000  expected:      400000  lost:           0  time:      1.3 ms
+exit=0
++ ./part1-race/counter-tsan local 4 100000 (TSan attempt 5)
+local  threads:  4  counter:      400000  expected:      400000  lost:           0  time:      0.8 ms
+exit=0
++ ./part1-race/counter racy 1 10000000
+racy   threads:  1  counter:    10000000  expected:    10000000  lost:           0  time:      3.8 ms
+exit=0
++ ./part1-race/counter racy 2 10000000
+racy   threads:  2  counter:    10873861  expected:    20000000  lost:     9126139  time:     15.3 ms
+exit=0
++ ./part1-race/counter racy 4 10000000
+racy   threads:  4  counter:    15175826  expected:    40000000  lost:    24824174  time:     46.7 ms
+exit=0
++ ./part1-race/counter locked 1 10000000
+locked threads:  1  counter:    10000000  expected:    10000000  lost:           0  time:    107.1 ms
+exit=0
++ ./part1-race/counter locked 2 10000000
+locked threads:  2  counter:    20000000  expected:    20000000  lost:           0  time:    651.7 ms
+exit=0
++ ./part1-race/counter locked 4 10000000
+locked threads:  4  counter:    40000000  expected:    40000000  lost:           0  time:   1008.1 ms
+exit=0
++ ./part1-race/counter local 1 10000000
+local  threads:  1  counter:    10000000  expected:    10000000  lost:           0  time:      3.6 ms
+exit=0
++ ./part1-race/counter local 2 10000000
+local  threads:  2  counter:    20000000  expected:    20000000  lost:           0  time:      6.5 ms
+exit=0
++ ./part1-race/counter local 4 10000000
+local  threads:  4  counter:    40000000  expected:    40000000  lost:           0  time:      3.6 ms
+exit=0
++ taskset -c 0 ./part1-race/counter locked 4 10000000
+locked threads:  4  counter:    40000000  expected:    40000000  lost:           0  time:    421.8 ms
+exit=0
++ /tmp/counter-o2 racy 4 1000000
+racy   threads:  4  counter:     4000000  expected:     4000000  lost:           0  time:      0.1 ms
+exit=0
++ /tmp/counter-o2 racy 4 1000000
+racy   threads:  4  counter:     4000000  expected:     4000000  lost:           0  time:      0.1 ms
+exit=0
++ /tmp/counter-o2 racy 4 1000000
+racy   threads:  4  counter:     4000000  expected:     4000000  lost:           0  time:      0.2 ms
+exit=0
++ /tmp/counter-o2-tsan racy 4 1000000 (TSan attempt 1)
+==================
+WARNING: ThreadSanitizer: data race (pid=205)
+  Read of size 8 at 0x55f52d3aa0f0 by thread T2:
+    #0 increment_racy part1-race/counter.c:16 (counter-o2-tsan+0x1516) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Previous write of size 8 at 0x55f52d3aa0f0 by thread T1:
+    #0 increment_racy part1-race/counter.c:16 (counter-o2-tsan+0x1525) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Location is global 'counter' of size 8 at 0x55f52d3aa0f0 (counter-o2-tsan+0x40f0)
+
+  Thread T2 (tid=208, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part1-race/counter.c:87 (counter-o2-tsan+0x125e) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Thread T1 (tid=207, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part1-race/counter.c:87 (counter-o2-tsan+0x125e) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+SUMMARY: ThreadSanitizer: data race part1-race/counter.c:16 in increment_racy
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=205)
+  Write of size 8 at 0x55f52d3aa0f0 by thread T3:
+    #0 increment_racy part1-race/counter.c:16 (counter-o2-tsan+0x1525) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Previous write of size 8 at 0x55f52d3aa0f0 by thread T2:
+    #0 increment_racy part1-race/counter.c:16 (counter-o2-tsan+0x1525) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Location is global 'counter' of size 8 at 0x55f52d3aa0f0 (counter-o2-tsan+0x40f0)
+
+  Thread T3 (tid=209, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part1-race/counter.c:87 (counter-o2-tsan+0x125e) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+  Thread T2 (tid=208, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part1-race/counter.c:87 (counter-o2-tsan+0x125e) (BuildId: 84411f313cb5548e4f138e1b23309596c6ce1c24)
+
+SUMMARY: ThreadSanitizer: data race part1-race/counter.c:16 in increment_racy
+==================
+ThreadSanitizer: reported 2 warnings
+racy   threads:  4  counter:     4000000  expected:     4000000  lost:           0  time:     16.0 ms
+exit=66
++ timeout 10 ./part2-buffer/bbuf 1 1 100000 4
+producers: 1  consumers: 1  items: 100000  capacity: 4  time: 129.3 ms
+  consumer 0 took 100000
+waits: full 37332, empty 36698
+check: ok
+exit=0
++ timeout 10 ./part2-buffer/bbuf 4 4 100000 4
+producers: 4  consumers: 4  items: 100000  capacity: 4  time: 496.4 ms
+  consumer 0 took 37341
+  consumer 1 took 14283
+  consumer 2 took 22123
+  consumer 3 took 26253
+waits: full 23182, empty 34125
+check: ok
+exit=0
++ ./part2-buffer/bbuf-tsan 3 3 100000 2 (TSan attempt 1)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 625.2 ms
+  consumer 0 took 31205
+  consumer 1 took 34983
+  consumer 2 took 33812
+waits: full 29348, empty 30144
+check: ok
+exit=0
++ ./part2-buffer/bbuf-tsan 3 3 100000 2 (TSan attempt 2)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 647.1 ms
+  consumer 0 took 31247
+  consumer 1 took 30527
+  consumer 2 took 38226
+waits: full 28029, empty 36055
+check: ok
+exit=0
++ ./part2-buffer/bbuf-tsan 3 3 100000 2 (TSan attempt 3)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 602.6 ms
+  consumer 0 took 33741
+  consumer 1 took 29557
+  consumer 2 took 36702
+waits: full 29253, empty 30699
+check: ok
+exit=0
++ ./part2-buffer/bbuf-tsan 3 3 100000 2 (TSan attempt 4)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 610.1 ms
+  consumer 0 took 37374
+  consumer 1 took 28127
+  consumer 2 took 34499
+waits: full 27645, empty 33174
+check: ok
+exit=0
++ ./part2-buffer/bbuf-tsan 3 3 100000 2 (TSan attempt 5)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 647.2 ms
+  consumer 0 took 38325
+  consumer 1 took 24050
+  consumer 2 took 37625
+waits: full 38031, empty 42588
+check: ok
+exit=0
+part2-buffer/bbuf: 20/20 passed
+bonus-semaphore/bbuf_sem: 20/20 passed
++ ./part2-buffer/bbuf 2 2 100000 1
+producers: 2  consumers: 2  items: 100000  capacity: 1  time: 1231.0 ms
+  consumer 0 took 49723
+  consumer 1 took 50277
+waits: full 98392, empty 97594
+check: ok
+exit=0
++ ./part2-buffer/bbuf 2 2 100000 4
+producers: 2  consumers: 2  items: 100000  capacity: 4  time: 736.4 ms
+  consumer 0 took 51264
+  consumer 1 took 48736
+waits: full 34752, empty 56884
+check: ok
+exit=0
++ ./part2-buffer/bbuf 2 2 100000 64
+producers: 2  consumers: 2  items: 100000  capacity: 64  time: 329.3 ms
+  consumer 0 took 56146
+  consumer 1 took 43854
+waits: full 16204, empty 25299
+check: ok
+exit=0
++ ./part2-buffer/bbuf 2 2 100000 1024
+producers: 2  consumers: 2  items: 100000  capacity: 1024  time: 22.7 ms
+  consumer 0 took 51833
+  consumer 1 took 48167
+waits: full 789, empty 1212
+check: ok
+exit=0
++ taskset -c 0 ./part2-buffer/bbuf 2 2 100000 1
+producers: 2  consumers: 2  items: 100000  capacity: 1  time: 251.3 ms
+  consumer 0 took 50047
+  consumer 1 took 49953
+waits: full 98951, empty 98890
+check: ok
+exit=0
++ taskset -c 0 ./part2-buffer/bbuf 2 2 100000 64
+producers: 2  consumers: 2  items: 100000  capacity: 64  time: 7.8 ms
+  consumer 0 took 49592
+  consumer 1 took 50408
+waits: full 1754, empty 1999
+check: ok
+exit=0
++ timeout 30 ./part3-deadlock/bank 2 2 1000000
+pid 755: 2 threads, 2 accounts, 1000000 transfers each
+total balance: 2000 (expected 2000)
+exit=0
++ timeout 30 ./part3-deadlock/bank 4 10 1000000
+pid 759: 4 threads, 10 accounts, 1000000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ timeout 30 ./part3-deadlock/bank 4 1000 1000000
+pid 765: 4 threads, 1000 accounts, 1000000 transfers each
+total balance: 1000000 (expected 1000000)
+exit=0
++ ./part3-deadlock/bank-tsan 4 10 100000 (TSan attempt 1)
+pid 771: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ ./part3-deadlock/bank-tsan 4 10 100000 (TSan attempt 2)
+pid 780: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ ./part3-deadlock/bank-tsan 4 10 100000 (TSan attempt 3)
+pid 789: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ ./part3-deadlock/bank-tsan 4 10 100000 (TSan attempt 4)
+pid 798: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ ./part3-deadlock/bank-tsan 4 10 100000 (TSan attempt 5)
+pid 807: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)
+exit=0
++ timeout 10 ./bonus-semaphore/bbuf_sem 4 4 100000 4
+producers: 4  consumers: 4  items: 100000  capacity: 4  time: 156.2 ms
+  consumer 0 took 27354
+  consumer 1 took 27697
+  consumer 2 took 27383
+  consumer 3 took 17566
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem-tsan 3 3 100000 2 (TSan attempt 1)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 516.5 ms
+  consumer 0 took 34371
+  consumer 1 took 32616
+  consumer 2 took 33013
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem-tsan 3 3 100000 2 (TSan attempt 2)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 539.8 ms
+  consumer 0 took 32804
+  consumer 1 took 34417
+  consumer 2 took 32779
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem-tsan 3 3 100000 2 (TSan attempt 3)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 507.8 ms
+  consumer 0 took 33309
+  consumer 1 took 33315
+  consumer 2 took 33376
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem-tsan 3 3 100000 2 (TSan attempt 4)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 510.2 ms
+  consumer 0 took 33024
+  consumer 1 took 32911
+  consumer 2 took 34065
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem-tsan 3 3 100000 2 (TSan attempt 5)
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 539.1 ms
+  consumer 0 took 33703
+  consumer 1 took 33220
+  consumer 2 took 33077
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem 2 2 100000 1
+producers: 2  consumers: 2  items: 100000  capacity: 1  time: 992.4 ms
+  consumer 0 took 52055
+  consumer 1 took 47945
+check: ok
+exit=0
++ ./bonus-semaphore/bbuf_sem 2 2 100000 64
+producers: 2  consumers: 2  items: 100000  capacity: 64  time: 29.4 ms
+  consumer 0 took 49616
+  consumer 1 took 50384
+check: ok
+exit=0
++ timeout 10 ./bonus-semaphore/bbuf_sem_swap 2 2 100000 1
+exit=124

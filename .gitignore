@@ -1,0 +1,7 @@
+part1-race/counter
+part2-buffer/bbuf
+part3-deadlock/bank
+bonus-semaphore/bbuf_sem
+bonus-semaphore/bbuf_sem_swap
+*-tsan
+*.o

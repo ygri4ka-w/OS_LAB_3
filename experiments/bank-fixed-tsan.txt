@@ -1,0 +1,2 @@
+pid 807: 4 threads, 10 accounts, 100000 transfers each
+total balance: 10000 (expected 10000)

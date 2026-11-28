@@ -1,0 +1,17 @@
+args: 1 2 1000000
+pid 6: 1 threads, 2 accounts, 1000000 transfers each
+total balance: 2000 (expected 2000)
+exit=0
+args: 2 2 1000000
+pid 9: 2 threads, 2 accounts, 1000000 transfers each
+exit=124
+args: 4 1000 1000000
+pid 13: 4 threads, 1000 accounts, 1000000 transfers each
+exit=124
+pid 18: 2 threads, 2 accounts, 1000000 transfers each
+    TID STAT %CPU WCHAN
+     18 Sl    0.0 futex_wait
+     20 Sl    0.0 futex_wait
+     21 Sl    0.0 futex_wait
+gdb unavailable
+TSan exit=66

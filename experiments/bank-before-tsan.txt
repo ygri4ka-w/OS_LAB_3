@@ -1,0 +1,1806 @@
+pid 23: 1 threads, 10 accounts, 10000 transfers each
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f160) => M2 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f2b0) => M2 (0x561f9388f240) => M3 (0x561f9388f2e8) => M4 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M3 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M4 acquired here while holding mutex M3 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M4 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f2b0) => M2 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f160) => M2 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f160) => M2 (0x561f9388f240) => M3 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M3 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M3 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f160) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f160) => M2 (0x561f9388f208) => M3 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M3 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M3 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f208) => M2 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f160) => M2 (0x561f9388f208) => M3 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M3 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M3 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f2e8) => M2 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f240) => M2 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f128) => M2 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f2b0) => M2 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f160) => M1 (0x561f9388f240) => M2 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f160) => M2 (0x561f9388f240) => M3 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M3 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M3 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f160) => M2 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f160) => M2 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f160) => M1 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f2e8) => M2 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f128) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f2b0) => M2 (0x561f9388f128) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f208) => M2 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f2b0) => M2 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f160) => M1 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f160) => M1 (0x561f9388f208) => M2 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f198) => M2 (0x561f9388f128) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f1d0) => M1 (0x561f9388f128) => M2 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f198) => M2 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f128) => M2 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f128) => M2 (0x561f9388f240) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f208) => M1 (0x561f9388f128) => M2 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f0f0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f208) => M2 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f208) => M2 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M2 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Mutex M0 acquired here while holding mutex M2 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f278) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f128) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f0f0) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f1d0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f198) => M1 (0x561f9388f2b0) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f278) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f240) => M1 (0x561f9388f208) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f198) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2e8) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f2e8) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=23)
+  Cycle in lock order graph: M0 (0x561f9388f2b0) => M1 (0x561f9388f160) => M0
+
+  Mutex M1 acquired here while holding mutex M0 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M0 acquired here while holding mutex M1 in thread T1:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 transfer part3-deadlock/bank.c:27 (bank-before-tsan+0x12b9) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+    #2 teller part3-deadlock/bank.c:44 (bank-before-tsan+0x1494) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+  Thread T1 (tid=25, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main part3-deadlock/bank.c:84 (bank-before-tsan+0x18b5) (BuildId: a3299b117e52ba87902d84127a31d3098ac31687)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) part3-deadlock/bank.c:27 in transfer
+==================
+ThreadSanitizer: reported 74 warnings
+total balance: 10000 (expected 10000)

@@ -1,0 +1,5 @@
+producers: 3  consumers: 3  items: 100000  capacity: 2  time: 539.1 ms
+  consumer 0 took 33703
+  consumer 1 took 33220
+  consumer 2 took 33077
+check: ok
